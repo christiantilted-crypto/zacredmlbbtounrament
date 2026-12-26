@@ -1,0 +1,221 @@
+/* ==========================================================================
+   ZACRED COMMUNITY MLBB TOURNAMENT 2027 — STYLESHEET (styles.css)
+   Drop this file next to index.html in VS Code and open with Live Server.
+   ========================================================================== */
+
+:root {
+  --bg-base: #060913;
+  --bg-panel: #0f172a;
+  --bg-card: #131d33;
+  --border-subtle: #1e293b;
+  --accent-cyan: #06b6d4;
+  --accent-gold: #f59e0b;
+  --accent-crimson: #ef4444;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --mlbb-logo-height: 30px;
+  --mlbb-logo-max-width: 140px;
+}
+
+/* Base & Background */
+body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(239, 68, 68, 0.14), transparent 34%),
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.08), transparent 42%);
+  color: var(--text-main);
+}
+
+.bg-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bracket-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+.bracket-scroll::-webkit-scrollbar-track { background: #0f172a; border-radius: 9999px; }
+.bracket-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+.bracket-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+.glow-gold { box-shadow: 0 0 26px rgba(245, 158, 11, 0.30); }
+.glow-blue-red {
+  box-shadow: -8px 0 28px rgba(59, 130, 246, 0.22), 8px 0 28px rgba(239, 68, 68, 0.22);
+}
+
+/* Frameless Logos & Participant Slots (no square frame, no border, no box) */
+.zacred-logo-frameless {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.mlbb-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.mlbb-logo-slot img,
+.mlbb-logo-slot svg {
+  height: var(--mlbb-logo-height, 30px);
+  width: auto;
+  max-width: var(--mlbb-logo-max-width, 140px);
+  object-fit: contain;
+  display: block;
+}
+
+.team-logo-frameless {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  flex-shrink: 0;
+}
+
+.team-logo-frameless img,
+.team-logo-frameless svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Cards & Interactive States */
+.reserved-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(7, 11, 20, 0.95));
+  border: 1px solid rgba(100, 116, 139, 0.35);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.reserved-card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-2px); }
+
+.match-card { transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.match-card:hover { border-color: rgba(6, 182, 212, 0.6); transform: translateY(-1px); }
+
+.team-slot { transition: background-color 0.15s ease, color 0.15s ease; }
+.team-slot:hover { background-color: rgba(6, 182, 212, 0.12); }
+.team-slot.winner { background-color: rgba(6, 182, 212, 0.18); border-left: 3px solid #06b6d4; }
+.team-slot.winner-gold { background-color: rgba(245, 158, 11, 0.2); border-left: 3px solid #f59e0b; }
+.team-slot.loser { opacity: 0.52; }
+
+.tab-active {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(15, 23, 42, 0.9));
+  border-color: #06b6d4;
+  color: #22d3ee;
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.2);
+}
+
+/* ==========================================================================
+   ADMIN MODULE STYLING (Pictures, Auth, Create Account, Logs)
+   ========================================================================== */
+.admin-module {
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(6, 9, 19, 0.98));
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.admin-subtab-btn {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
+  background: rgba(15, 23, 42, 0.75);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.admin-subtab-btn:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+  color: #fde68a;
+}
+.admin-subtab-btn.active {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.admin-media-card {
+  border: 1px solid #1e293b;
+  background: rgba(2, 6, 23, 0.75);
+  border-radius: 0.875rem;
+  padding: 0.875rem;
+  transition: border-color 0.2s ease;
+}
+.admin-media-card:hover {
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+.admin-preview-frameless {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.admin-preview-frameless img,
+.admin-preview-frameless svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.admin-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+.admin-log-table th {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  background: rgba(2, 6, 23, 0.9);
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.65rem;
+  border-bottom: 1px solid #1e293b;
+}
+.admin-log-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  vertical-align: top;
+}
+.admin-log-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(6, 182, 212, 0.15);
+  color: #67e8f9;
+  border: 1px solid rgba(6, 182, 212, 0.35);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+}

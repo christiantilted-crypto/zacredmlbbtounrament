@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZACRED COMMUNITY MLBB TOURNAMENT 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="font-sans antialiased min-h-screen bg-grid selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-cyan-500/40 bg-slate-900/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-md transition-all">
+    <div class="flex items-center gap-3">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-cyan-400"></span>
+      <span id="toast-msg">Updated</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Frameless Zacred Logo -->
+        <div class="zacred-logo-frameless h-12 w-12 flex items-center justify-center shrink-0 overflow-hidden">
+          <img
+            id="header-zacred-img"
+            src="f6cac8b6-2c3b-48a0-9c5d-dd893b0d42b8_2.png"
+            alt="Zacred Community MLBB Tournament Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg class="hidden w-full h-full" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 4L8 12v18c0 16 10.5 26 24 30 13.5-4 24-14 24-30V12L32 4z" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+            <path d="M22 18h20l-2 14c-1 5-4 8-8 8s-7-3-8-8l-2-14z" fill="#f59e0b"/>
+          </svg>
+        </div>
+
+        <!-- Human icon beside Zacred logo on the upper left -->
+        <div class="flex items-center gap-1.5">
+          <span id="admin-status-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-xs font-semibold text-emerald-300">
+            <span class="live-dot"></span> <span id="admin-active-user">Admin</span>
+          </span>
+          <button id="btn-open-login" type="button" title="Admin Log In" aria-label="Admin Log In" class="h-9 w-9 rounded-full text-amber-300 hover:text-amber-200 hover:bg-white/5 transition-colors flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <button id="btn-logout" type="button" title="Log Out" aria-label="Log Out" class="hidden h-9 w-9 rounded-full text-red-300 hover:text-red-200 hover:bg-white/5 transition-colors flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pl-1">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="font-display text-lg sm:text-2xl font-bold tracking-wider text-white leading-none">
+              <span class="text-amber-400">ZACRED COMMUNITY</span> <span class="text-cyan-400">2027</span>
+            </h1>
+            <!-- Frameless MLBB Logo Slot -->
+            <span class="mlbb-logo-slot" style="--mlbb-logo-height: 26px; --mlbb-logo-max-width: 120px;">
+              <img id="header-mlbb-img" src="mlbb-logo.png" alt="MLBB Logo" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden font-display text-xs font-bold tracking-widest text-amber-300 uppercase">MLBB</span>
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] text-slate-300 uppercase mt-1">
+            One Champion. Total Conquest.
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap gap-2" aria-label="Tournament Navigation">
+        <button data-tab="overview" class="tab-btn tab-active px-3 py-2 rounded-lg border border-slate-700 text-xs sm:text-sm font-semibold text-slate-300 transition-all hover:border-cyan-500/60 hover:text-white">Overview &amp; Timeline</button>
+        <button data-tab="participants" class="tab-btn px-3 py-2 rounded-lg border border-slate-700 bg-slate-900/60 text-xs sm:text-sm font-semibold text-slate-300 transition-all hover:border-cyan-500/60 hover:text-white">Participants (6/12)</button>
+        <button data-tab="groups" class="tab-btn px-3 py-2 rounded-lg border border-slate-700 bg-slate-900/60 text-xs sm:text-sm font-semibold text-slate-300 transition-all hover:border-cyan-500/60 hover:text-white">Group Stage</button>
+        <button data-tab="bracket" class="tab-btn px-3 py-2 rounded-lg border border-slate-700 bg-slate-900/60 text-xs sm:text-sm font-semibold text-slate-300 transition-all hover:border-cyan-500/60 hover:text-white">Playoffs Bracket</button>
+        <button data-tab="rules" class="tab-btn px-3 py-2 rounded-lg border border-slate-700 bg-slate-900/60 text-xs sm:text-sm font-semibold text-slate-300 transition-all hover:border-cyan-500/60 hover:text-white">Rules &amp; Policies</button>
+        <button id="nav-admin-tab" data-tab="admin" class="tab-btn hidden px-3 py-2 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs sm:text-sm font-semibold text-amber-300 transition-all hover:bg-amber-500/20">Admin Module</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl border border-amber-500/40 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 p-6 sm:p-8 glow-blue-red">
+      <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-red-600/20 blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+          <div class="flex items-center gap-4 flex-wrap">
+            <div class="zacred-logo-frameless h-24 w-24 sm:h-28 sm:w-28 flex items-center justify-center shrink-0 overflow-hidden">
+              <img
+                id="hero-zacred-img"
+                src="f6cac8b6-2c3b-48a0-9c5d-dd893b0d42b8_2.png"
+                alt="Official Zacred Community MLBB Tournament Shield Crest"
+                class="w-full h-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <svg class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M60 8L16 24v34c0 28 19 46 44 54 25-8 44-26 44-54V24L60 8z" fill="#0b1120" stroke="#f59e0b" stroke-width="4.5"/>
+                <text x="60" y="64" text-anchor="middle" fill="#fbbf24" font-family="Rajdhani, sans-serif" font-weight="800" font-size="22">MLBB</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
+                  <span class="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
+                  ZACRED COMMUNITY • JAN 8 – FEB 27, 2027
+                </div>
+                <span class="mlbb-logo-slot" style="--mlbb-logo-height: 30px; --mlbb-logo-max-width: 140px;">
+                  <img id="hero-mlbb-img" src="mlbb-logo.png" alt="Mobile Legends Bang Bang Logo" onerror="this.style.display='none';" />
+                </span>
+              </div>
+              <div class="mt-2 inline-flex items-center gap-2 rounded-xl border border-amber-400/60 bg-amber-500/20 px-3.5 py-1.5 text-sm font-bold text-amber-200 glow-gold">
+                <span>TOTAL PRIZE POOL:</span>
+                <span class="font-display text-xl text-amber-300">₱15,000 PHP</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide text-white leading-tight">
+            ROAD TO THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-amber-300 to-red-400">GRAND FINALS</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Four groups battle for eight playoff spots in a Double-Elimination bracket culminating in a <span class="text-amber-400 font-semibold">Best-of-7 Grand Finals</span> (No Bracket Reset). Live changes sync across tabs via <span class="text-cyan-300 font-semibold">localStorage &amp; BroadcastChannel</span>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+          <div class="rounded-xl border-2 border-amber-400/70 bg-amber-950/30 p-3.5 text-center glow-gold">
+            <div class="font-display text-2xl font-bold text-amber-300">₱15,000</div>
+            <div class="text-[11px] uppercase tracking-wider text-amber-200/80 font-semibold">PHP Prize Pool</div>
+          </div>
+          <div class="rounded-xl border border-slate-700 bg-slate-900/80 p-3.5 text-center">
+            <div class="font-display text-2xl font-bold text-white">12 TEAMS</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">6 Confirmed / 6 Open</div>
+          </div>
+          <div class="rounded-xl border border-blue-500/30 bg-slate-900/80 p-3.5 text-center">
+            <div class="font-display text-2xl font-bold text-cyan-400">BO7</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Grand Finals</div>
+          </div>
+          <div class="rounded-xl border border-red-500/30 bg-slate-900/80 p-3.5 text-center">
+            <div class="font-display text-2xl font-bold text-red-400">FRI ONLY</div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">Rescheduling</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview -->
+    <section id="tab-overview" class="tab-panel space-y-8">
+      <div class="rounded-2xl border-2 border-amber-400/50 bg-gradient-to-br from-amber-950/25 via-slate-900/90 to-slate-950 p-5 sm:p-6 space-y-4 glow-gold">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white tracking-wide">
+              PRIZE POOL BREAKDOWN • <span class="text-amber-400">₱15,000 PHP</span>
+            </h3>
+            <p class="text-sm text-slate-300">1st: ₱8,000 • 2nd: ₱4,500 • 3rd: ₱2,500 (Admin-only editing in Rules &amp; Policies).</p>
+          </div>
+          <span id="prize-total-badge" class="self-start sm:self-auto text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border border-amber-400/60 bg-amber-500/20 text-amber-200">
+            Total: ₱15,000 PHP
+          </span>
+        </div>
+        <div id="prize-breakdown-overview" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">CONFIRMED <span class="text-cyan-400">PARTICIPANTS</span></h3>
+            <p class="text-sm text-slate-400">6 confirmed squads locked in • 6 reserved slots remaining.</p>
+          </div>
+          <button onclick="switchToTab('participants')" class="self-start sm:self-auto px-3.5 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition-colors">View All 12 Slots &rarr;</button>
+        </div>
+        <div id="overview-participants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">TOURNAMENT <span class="text-cyan-400">TIMELINE</span></h3>
+            <p class="text-sm text-slate-400">Updated official schedule — no reserve dates, no January 27 matches.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-full px-3 py-1">Rest Week: Jan 30–31, 2027</span>
+        </div>
+        <div id="timeline-container" class="relative border-l-2 border-slate-800 ml-3 sm:ml-4 pl-6 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- Participants -->
+    <section id="tab-participants" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">CONFIRMED <span class="text-cyan-400">PARTICIPANTS</span> &amp; <span class="text-red-400">SLOTS</span></h3>
+          <p class="text-sm text-slate-400">Official 12-team roster board for Zacred Community MLBB Tournament 2027.</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">6 Confirmed</span>
+          <span class="px-3 py-1.5 rounded-lg border border-slate-600 bg-slate-800/70 text-slate-300">6 Reserved Slots</span>
+        </div>
+      </div>
+      <div id="participants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Groups -->
+    <section id="tab-groups" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">GROUP <span class="text-cyan-400">STAGE</span> &amp; STANDINGS</h3>
+          <p id="groups-permission-note" class="text-sm text-slate-400">Standings &amp; points board for Group Stage.</p>
+        </div>
+        <div class="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-200 max-w-md">
+          <strong class="text-red-400 uppercase">Important:</strong> No reserve dates. All approved Group Stage rescheduling is held strictly on <strong>Fridays</strong> (Jan 8, Jan 15, Jan 22).
+        </div>
+      </div>
+      <div class="rounded-2xl border border-amber-400/35 bg-slate-900/85 p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h4 class="font-display text-xl font-bold text-amber-300 tracking-wide">GROUP BRACKETING, POINTS SYSTEM &amp; TIEBREAKERS</h4>
+            <p class="text-xs sm:text-sm text-slate-300">Teams shown in group standings below are <strong class="text-cyan-300">randomized placeholder brackets</strong> — actual group bracketing will happen <strong class="text-amber-300">live</strong>.</p>
+          </div>
+          <span class="self-start sm:self-auto text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-cyan-500/40 bg-cyan-500/15 text-cyan-300">Live Draw Pending</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="rounded-xl border border-emerald-500/30 bg-emerald-950/25 p-3">
+            <div class="font-display text-xl font-bold text-emerald-300">2–0 Win</div>
+            <div class="text-xs font-semibold text-slate-200 mt-0.5">3 Points</div>
+          </div>
+          <div class="rounded-xl border border-cyan-500/30 bg-cyan-950/25 p-3">
+            <div class="font-display text-xl font-bold text-cyan-300">2–1 Win</div>
+            <div class="text-xs font-semibold text-slate-200 mt-0.5">2 Points</div>
+          </div>
+          <div class="rounded-xl border border-amber-500/30 bg-amber-950/25 p-3">
+            <div class="font-display text-xl font-bold text-amber-300">1–2 Loss</div>
+            <div class="text-xs font-semibold text-slate-200 mt-0.5">1 Point</div>
+          </div>
+          <div class="rounded-xl border border-rose-500/30 bg-rose-950/25 p-3">
+            <div class="font-display text-xl font-bold text-rose-300">0–2 Loss</div>
+            <div class="text-xs font-semibold text-slate-200 mt-0.5">0 Points</div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 text-xs sm:text-sm text-slate-300 space-y-1.5">
+          <div class="font-bold uppercase tracking-wider text-amber-400 text-xs">3-Tier Tiebreaker Rules</div>
+          <p><strong class="text-white">1st / Primary:</strong> Evaluated on <strong class="text-cyan-300">total fastest win differential</strong> across all of their games.</p>
+          <p><strong class="text-white">2nd &amp; 3rd Tie:</strong> If tied on the 2nd and 3rd spots, tiebreaker checks <strong class="text-cyan-300">head-to-head (the team that has beaten them)</strong>.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="groups-grid"></div>
+    </section>
+
+    <!-- Bracket -->
+    <section id="tab-bracket" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">DOUBLE-ELIMINATION <span class="text-cyan-400">PLAYOFFS</span></h3>
+          <p id="bracket-permission-note" class="text-sm text-slate-400">Double-elimination playoffs bracket.</p>
+        </div>
+        <div id="admin-bracket-controls" class="hidden flex-wrap items-center gap-2">
+          <button id="btn-sample-results" type="button" class="px-3.5 py-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition-colors">Auto-Simulate Sample</button>
+          <button id="btn-reset-bracket" type="button" class="px-3.5 py-2 rounded-lg border border-red-500/40 bg-red-500/10 text-xs font-semibold text-red-300 hover:bg-red-500/20 transition-colors">Reset Bracket</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h4 class="font-display text-xl font-bold tracking-wider text-cyan-400">UPPER BRACKET</h4>
+          <span class="text-xs text-slate-400">Loss drops to Lower Bracket</span>
+        </div>
+        <div class="overflow-x-auto bracket-scroll pb-4">
+          <div class="min-w-[920px] grid grid-cols-4 gap-6 items-center" id="ub-bracket"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h4 class="font-display text-xl font-bold tracking-wider text-red-400">LOWER BRACKET</h4>
+          <span class="text-xs text-slate-400">Loss = Eliminated • Cross-paired in LB R2</span>
+        </div>
+        <div class="overflow-x-auto bracket-scroll pb-4">
+          <div class="min-w-[980px] grid grid-cols-4 gap-6 items-center" id="lb-bracket"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-amber-500/40 bg-gradient-to-br from-amber-950/20 via-slate-950 to-slate-950 p-5 sm:p-7 glow-gold">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/20 pb-3 mb-5">
+          <h4 class="font-display text-2xl font-bold tracking-wider text-amber-400">GRAND FINALS • FEBRUARY 27, 2027</h4>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-500/30 rounded-full px-3 py-1">BO7 • NO BRACKET RESET</span>
+        </div>
+        <div class="max-w-xl mx-auto" id="gf-bracket"></div>
+        <div id="champion-banner" class="hidden mt-6 text-center rounded-xl border border-amber-400/50 bg-amber-500/15 p-4">
+          <p class="text-xs font-bold tracking-[0.25em] text-amber-300 uppercase">Official Tournament Champion</p>
+          <p id="champion-name" class="font-display text-3xl sm:text-4xl font-bold text-white mt-1 tracking-wide"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section id="tab-rules" class="tab-panel hidden space-y-6">
+      <div>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-wide">OFFICIAL RULES &amp; <span class="text-cyan-400">POLICIES</span></h3>
+        <p class="text-sm text-slate-400">All participating teams and captains must comply with Zacred Community tournament governance.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 space-y-2">
+          <h4 class="font-display text-xl font-bold text-white">01. Friday-Only Group Stage Rescheduling</h4>
+          <p class="text-sm text-slate-300">No reserve dates. Rescheduling is strictly on Fridays (Jan 8, Jan 15, Jan 22).</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 space-y-2">
+          <h4 class="font-display text-xl font-bold text-white">02. No Rescheduling in Playoffs</h4>
+          <p class="text-sm text-slate-300">Starting Feb 6, 2027, all Double-Elimination matches follow the published schedule.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 space-y-2">
+          <h4 class="font-display text-xl font-bold text-white">03. BO7 Grand Finals (No Bracket Reset)</h4>
+          <p class="text-sm text-slate-300">Grand Finals on Feb 27 is a single Best-of-7 series with no bracket reset.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 space-y-2">
+          <h4 class="font-display text-xl font-bold text-white">04. Match Attendance &amp; Readiness</h4>
+          <p class="text-sm text-slate-300">Complete rosters must be checked in prior to match start time.</p>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-cyan-500/30 bg-slate-900/75 p-6 space-y-2">
+        <h4 class="font-display text-xl font-bold text-cyan-300">05. Group Points System &amp; 3-Tier Tiebreakers</h4>
+        <p class="text-sm text-slate-300">2–0 Win = 3 pts • 2–1 Win = 2 pts • 1–2 Loss = 1 pt • 0–2 Loss = 0 pts. Group brackets shown prior to the live draw are randomized placeholders. Tiebreakers evaluate total fastest win differential across all games; if 2nd and 3rd remain tied, head-to-head results (the team who has beaten them) decide placement.</p>
+      </div>
+      <div class="rounded-2xl border border-amber-500/30 bg-slate-900/90 p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h4 class="font-display text-xl font-bold text-amber-400 uppercase tracking-wide">Prize Pool Distribution (₱15,000 PHP)</h4>
+            <p id="prize-permission-note" class="text-sm text-slate-300">Admin login required to edit prize payouts.</p>
+          </div>
+          <button id="btn-reset-prize" type="button" class="hidden self-start sm:self-auto px-3 py-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition-colors">Reset to ₱15,000 Default</button>
+        </div>
+        <div id="prize-editors" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Admin Module Tab -->
+    <section id="tab-admin" class="tab-panel hidden space-y-6">
+      <div class="admin-module p-6 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Admin Control Center</span>
+            <h3 class="font-display text-3xl font-bold text-white tracking-wide">ADMIN MODULE</h3>
+            <p class="text-xs sm:text-sm text-slate-400">Edit tournament pictures, replace participant logos, manage admin accounts, and inspect audit logs.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-admin-subtab="media" class="admin-subtab-btn active">Edit / Replace Pictures</button>
+            <button data-admin-subtab="accounts" class="admin-subtab-btn">Accounts &amp; Create Account</button>
+            <button data-admin-subtab="logs" class="admin-subtab-btn">Check Logs</button>
+          </div>
+        </div>
+
+        <!-- Subtab 1: Edit Pictures & Replace Participant Pictures -->
+        <div id="admin-subtab-media" class="admin-subtab-panel space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="admin-media-card space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="admin-preview-frameless"><img id="preview-zacred-logo" src="f6cac8b6-2c3b-48a0-9c5d-dd893b0d42b8_2.png" alt="Zacred Preview" /></div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-white">Zacred Community Logo</h4>
+                  <p class="text-xs text-slate-400">Upload a file or paste an image URL</p>
+                </div>
+              </div>
+              <input id="input-zacred-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-amber-400 file:px-3 file:py-1.5 file:font-bold file:text-slate-950" />
+              <div class="flex gap-2">
+                <input id="input-zacred-url" type="text" placeholder="https://... or local filename.png" class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+                <button id="btn-save-zacred-url" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-xs font-bold text-slate-950">Apply</button>
+              </div>
+            </div>
+
+            <div class="admin-media-card space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="admin-preview-frameless"><img id="preview-mlbb-logo" src="mlbb-logo.png" alt="MLBB Preview" /></div>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-white">MLBB Logo (Frameless)</h4>
+                  <p class="text-xs text-slate-400">Upload a transparent PNG/SVG or paste URL</p>
+                </div>
+              </div>
+              <input id="input-mlbb-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-amber-400 file:px-3 file:py-1.5 file:font-bold file:text-slate-950" />
+              <div class="flex gap-2">
+                <input id="input-mlbb-url" type="text" placeholder="https://... or mlbb-logo.png" class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white" />
+                <button id="btn-save-mlbb-url" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500 text-xs font-bold text-slate-950">Apply</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-display text-xl font-bold text-cyan-400">Replace Participant Pictures (Slots 1–6)</h4>
+            <div id="admin-participants-media-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- Subtab 2: Create Account & Accounts List -->
+        <div id="admin-subtab-accounts" class="admin-subtab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form id="create-account-form" class="admin-media-card space-y-4">
+              <h4 class="font-display text-xl font-bold text-amber-300">Create Admin Account</h4>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Username</label>
+                <input id="new-acc-username" type="text" required placeholder="Enter new username" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Password</label>
+                <div class="relative flex items-center">
+                  <input id="new-acc-password" type="password" required placeholder="Enter password" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 pr-10 text-sm text-white focus:border-amber-400 focus:outline-none" />
+                  <button type="button" data-toggle-target="new-acc-password" class="pw-toggle-btn absolute right-2.5 text-xs font-semibold text-amber-300 hover:text-amber-200">Show</button>
+                </div>
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-amber-400 text-xs font-bold text-slate-950 hover:bg-amber-300 transition-colors">Create Account</button>
+            </form>
+
+            <div class="admin-media-card space-y-3">
+              <h4 class="font-display text-xl font-bold text-cyan-300">Registered Admin Accounts</h4>
+              <div id="admin-accounts-list" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtab 3: Check Logs -->
+        <div id="admin-subtab-logs" class="admin-subtab-panel hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-display text-xl font-bold text-cyan-300">Activity &amp; Audit Logs</h4>
+            <div class="flex gap-2">
+              <button id="btn-export-logs" type="button" class="px-3 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-xs font-semibold text-cyan-300">Export JSON</button>
+              <button id="btn-clear-logs" type="button" class="px-3 py-1.5 rounded-lg border border-red-500/40 bg-red-500/10 text-xs font-semibold text-red-300">Clear Logs</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="admin-log-table">
+              <thead>
+                <tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr>
+              </thead>
+              <tbody id="admin-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Admin Log In Modal (Blank fields, password masked as dots/asterisks + show/hide toggle) -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl border border-amber-400/50 bg-slate-900 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Zacred Community</p>
+          <h4 class="font-display text-2xl font-bold text-white">Admin Log In</h4>
+        </div>
+        <button id="login-close" type="button" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Admin Username</label>
+          <input id="login-username" type="text" required autocomplete="off" placeholder="Enter username" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Password</label>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" required autocomplete="off" placeholder="••••••••" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 pr-14 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            <button id="toggle-password-vis" type="button" aria-label="Show or hide password" class="absolute right-2.5 text-xs font-semibold text-amber-300 hover:text-amber-200">Show</button>
+          </div>
+        </div>
+        <p id="login-error" class="hidden text-xs font-semibold text-red-400">Invalid username or password.</p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="login-cancel" type="button" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-400 text-xs font-bold text-slate-950 hover:bg-amber-300 transition-colors">Log In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Score Edit Modal -->
+  <div id="score-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <p id="modal-label" class="text-xs font-bold uppercase tracking-wider text-cyan-400">Match</p>
+          <h4 class="font-display text-xl font-bold text-white">Update Match Score</h4>
+        </div>
+        <button id="modal-close" type="button" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <span id="modal-team1" class="text-sm font-medium text-slate-200 truncate">Team 1</span>
+          <input id="modal-score1" type="number" min="0" max="7" class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-center font-display text-lg font-bold text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span id="modal-team2" class="text-sm font-medium text-slate-200 truncate">Team 2</span>
+          <input id="modal-score2" type="number" min="0" max="7" class="w-16 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-center font-display text-lg font-bold text-white focus:border-cyan-400 focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800">Cancel</button>
+        <button id="modal-save" type="button" class="px-4 py-2 rounded-lg bg-cyan-500 text-xs font-bold text-slate-950 hover:bg-cyan-400 transition-colors">Save Score</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500">
+    <p class="font-display text-sm tracking-[0.2em] text-slate-300 font-bold mb-1">ONE CHAMPION. TOTAL CONQUEST.</p>
+    <p>Zacred Community MLBB Tournament 2027 • Prize Pool: ₱15,000 PHP • Live Local Sync</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEYS = {
+      ACCOUNTS: 'zc_admin_accounts_v1',
+      SESSION: 'zc_admin_session_v1',
+      LOGS: 'zc_admin_logs_v1',
+      MEDIA: 'zc_media_overrides_v1',
+      PRIZE: 'zc_prize_pool_v1',
+      GROUPS: 'zc_groups_v1',
+      MATCHES: 'zc_matches_v1'
+    };
+
+    const liveChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('zc_tournament_live_v1') : null;
+
+    function defaultAccounts() {
+      return [
+        { username: 'Zacred Community', passwordHash: btoa('ZC123'), role: 'Super Admin' }
+      ];
+    }
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+      if (liveChannel) liveChannel.postMessage({ type: 'SYNC', key });
+    }
+
+    let accounts = loadJSON(STORAGE_KEYS.ACCOUNTS, null);
+    if (!Array.isArray(accounts) || accounts.length === 0) {
+      accounts = defaultAccounts();
+      saveJSON(STORAGE_KEYS.ACCOUNTS, accounts);
+    }
+
+    let currentSession = loadJSON(STORAGE_KEYS.SESSION, null);
+    let auditLogs = loadJSON(STORAGE_KEYS.LOGS, [
+      { time: new Date().toLocaleString(), actor: 'System', action: 'INIT', details: 'Tournament live module initialized.' }
+    ]);
+    let mediaOverrides = loadJSON(STORAGE_KEYS.MEDIA, {
+      zacredLogo: 'f6cac8b6-2c3b-48a0-9c5d-dd893b0d42b8_2.png',
+      mlbbLogo: 'mlbb-logo.png',
+      teams: {}
+    });
+    let prizePool = loadJSON(STORAGE_KEYS.PRIZE, [
+      { place: '1st Place (Champion)', amount: 8000 },
+      { place: '2nd Place (Runner-Up)', amount: 4500 },
+      { place: '3rd Place (LB Finalist)', amount: 2500 }
+    ]);
+
+    function isAdmin() {
+      return Boolean(currentSession && currentSession.username);
+    }
+
+    function addLog(action, details) {
+      const actor = currentSession ? currentSession.username : 'Guest';
+      auditLogs.unshift({
+        time: new Date().toLocaleString(),
+        actor,
+        action,
+        details
+      });
+      if (auditLogs.length > 200) auditLogs = auditLogs.slice(0, 200);
+      saveJSON(STORAGE_KEYS.LOGS, auditLogs);
+      renderLogs();
+    }
+
+    const CONFIRMED_TEAMS = [
+      { slot: 1, name: 'SSR SYPHERIAN SYREX', subtitle: 'Confirmed Participant', border: 'border-red-500/60', bg: 'from-red-950/70 via-slate-900 to-slate-950', badge: 'bg-red-500/15 text-red-300 border-red-500/40', svg: '<svg class="w-full h-full" viewBox="0 0 80 80" fill="none"><path d="M40 6L12 18v22c0 18 12 28 28 34 16-6 28-16 28-34V18L40 6z" fill="#0f0a0a" stroke="#ef4444" stroke-width="3"/><text x="40" y="48" text-anchor="middle" fill="#f8fafc" font-family="Rajdhani, sans-serif" font-weight="800" font-size="22">SSR</text></svg>' },
+      { slot: 2, name: 'SSR T2', subtitle: 'Confirmed Participant', border: 'border-rose-500/60', bg: 'from-rose-950/70 via-slate-900 to-slate-950', badge: 'bg-rose-500/15 text-rose-300 border-rose-500/40', svg: '<svg class="w-full h-full" viewBox="0 0 80 80" fill="none"><path d="M40 6L12 18v22c0 18 12 28 28 34 16-6 28-16 28-34V18L40 6z" fill="#14070c" stroke="#fb7185" stroke-width="3"/><text x="40" y="48" text-anchor="middle" fill="#ffe4e6" font-family="Rajdhani, sans-serif" font-weight="800" font-size="19">SSR T2</text></svg>' },
+      { slot: 3, name: 'SMLN', subtitle: 'Confirmed Participant', border: 'border-amber-400/60', bg: 'from-amber-950/60 via-slate-900 to-slate-950', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/40', svg: '<svg class="w-full h-full" viewBox="0 0 80 80" fill="none"><polygon points="10,20 40,8 70,20 74,50 40,72 6,50" fill="#0b0c10" stroke="#f59e0b" stroke-width="3"/><text x="40" y="46" text-anchor="middle" fill="#ffffff" font-family="Rajdhani, sans-serif" font-weight="800" font-size="23">SMLN</text></svg>' },
+      { slot: 4, name: 'BAI T2', subtitle: 'Confirmed Participant', border: 'border-purple-500/60', bg: 'from-purple-950/70 via-slate-900 to-slate-950', badge: 'bg-purple-500/15 text-purple-300 border-purple-500/40', svg: '<svg class="w-full h-full" viewBox="0 0 80 80" fill="none"><path d="M40 6L12 20v20c0 18 12 28 28 34 16-6 28-16 28-34V20L40 6z" fill="#130a1f" stroke="#a855f7" stroke-width="3"/><text x="40" y="48" text-anchor="middle" fill="#f3e8ff" font-family="Rajdhani, sans-serif" font-weight="800" font-size="18">BAI T2</text></svg>' },
+      { slot: 5, name: 'HD T1', subtitle: 'Confirmed Participant', border: 'border-cyan-500/60', bg: 'from-cyan-950/70 via-slate-900 to-slate-950', badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40', svg: '<svg class="w-full h-full" viewBox="0 0 80 80" fill="none"><path d="M40 6L12 20v20c0 18 12 28 28 34 16-6 28-16 28-34V20L40 6z" fill="#061722" stroke="#06b6d4" stroke-width="3"/><text x="40" y="48" text-anchor="middle" fill="#cffafe" font-family="Rajdhani, sans-serif" font-weight="800" font-size="18">HD T1</text></svg>' },
+      { slot: 6, name: 'NYAN T1', subtitle: 'Confirmed Participant', border: 'border-pink-500/60', bg: 'from-pink-950/70 via-slate-900 to-slate-950', badge: 'bg-pink-500/15 text-pink-300 border-pink-500/40', svg: '<svg class="w-full h-full" viewBox="0 0 80 80" fill="none"><path d="M40 6L12 20v20c0 18 12 28 28 34 16-6 28-16 28-34V20L40 6z" fill="#1d0915" stroke="#ec4899" stroke-width="3"/><text x="40" y="48" text-anchor="middle" fill="#fce7f3" font-family="Rajdhani, sans-serif" font-weight="800" font-size="16">NYAN T1</text></svg>' }
+    ];
+
+    const TIMELINE = [
+      { date: 'Jan 8 (Fri)', title: 'Group A & B Rescheduling Date', desc: 'Friday-only alternative date for approved Group A & B adjustments.' },
+      { date: 'Jan 9–10', title: 'Group A & B – Week 1 (BO3)', desc: 'Group A (Sat, Jan 9) & Group B (Sun, Jan 10) • 8:00–11:00 PM.' },
+      { date: 'Jan 15 (Fri)', title: 'Group C & D Rescheduling Date', desc: 'Friday-only alternative date for approved Group C & D adjustments.' },
+      { date: 'Jan 16–17', title: 'Group C & D – Week 2 (BO3)', desc: 'Group C (Sat, Jan 16) & Group D (Sun, Jan 17) • 8:00–11:00 PM.' },
+      { date: 'Jan 22 (Fri)', title: 'Group Stage Rescheduling Date', desc: 'Final Friday window for any approved Group Stage match rescheduling.' },
+      { date: 'Jan 23–24', title: 'Group Stage Final Matches (BO3)', desc: 'Group A & B Final Matches (Jan 23) & Group C & D Final Matches (Jan 24).' },
+      { date: 'Jan 30–31', title: 'Rest Week', desc: 'One-week rest and preparation break before the Double-Elimination Playoffs.' },
+      { date: 'Feb 6–7', title: 'Playoffs Week 1', desc: 'Upper Bracket R1 (BO1, Sat) & Lower Bracket R1 (BO3, Sun).' },
+      { date: 'Feb 13–14', title: 'Playoffs Week 2', desc: 'Upper Bracket R2 (BO3, Sat) & Lower Bracket R2 (BO3, Sun).' },
+      { date: 'Feb 20–21', title: 'Playoffs Week 3', desc: 'LB R3 (BO3), UB Finals (BO3), LB Finals (BO5).' },
+      { date: 'Feb 27', title: 'Grand Finals (BO7, No Bracket Reset)', desc: 'UB Finals Winner vs LB Finals Winner. First to 4 wins.' }
+    ];
+
+    const GROUPS = loadJSON(STORAGE_KEYS.GROUPS, [
+      { name: 'Group A', resched: 'Jan 8 (Fri)', standings: [
+        { slot: 'Seed 1', name: 'Randomized Slot A1 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 2', name: 'Randomized Slot 2 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 3', name: 'Randomized Slot 3 (Live Draw)', w: 0, l: 0, pts: 0 }
+      ], matches: [
+        { date: 'Jan 9 (Sat)', matchup: 'Team 1 vs Team 3', time: '8:00–9:30 PM', format: 'BO3' },
+        { date: 'Jan 9 (Sat)', matchup: 'Team 2 vs Team 3', time: '9:30–11:00 PM', format: 'BO3' },
+        { date: 'Jan 23 (Sat)', matchup: 'Team 1 vs Team 2', time: '8:00–9:30 PM', format: 'BO3' }
+      ]},
+      { name: 'Group B', resched: 'Jan 8 (Fri)', standings: [
+        { slot: 'Seed 1', name: 'Randomized Slot B1 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 2', name: 'Randomized Slot 2 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 3', name: 'Randomized Slot 3 (Live Draw)', w: 0, l: 0, pts: 0 }
+      ], matches: [
+        { date: 'Jan 10 (Sun)', matchup: 'Team 1 vs Team 3', time: '8:00–9:30 PM', format: 'BO3' },
+        { date: 'Jan 10 (Sun)', matchup: 'Team 2 vs Team 3', time: '9:30–11:00 PM', format: 'BO3' },
+        { date: 'Jan 23 (Sat)', matchup: 'Team 1 vs Team 2', time: '9:30–11:00 PM', format: 'BO3' }
+      ]},
+      { name: 'Group C', resched: 'Jan 15 (Fri)', standings: [
+        { slot: 'Seed 1', name: 'Randomized Slot C1 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 2', name: 'Randomized Slot 2 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 3', name: 'Randomized Slot 3 (Live Draw)', w: 0, l: 0, pts: 0 }
+      ], matches: [
+        { date: 'Jan 16 (Sat)', matchup: 'Team 1 vs Team 3', time: '8:00–9:30 PM', format: 'BO3' },
+        { date: 'Jan 16 (Sat)', matchup: 'Team 2 vs Team 3', time: '9:30–11:00 PM', format: 'BO3' },
+        { date: 'Jan 24 (Sun)', matchup: 'Team 1 vs Team 2', time: '8:00–9:30 PM', format: 'BO3' }
+      ]},
+      { name: 'Group D', resched: 'Jan 15 (Fri)', standings: [
+        { slot: 'Seed 1', name: 'Randomized Slot D1 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 2', name: 'Randomized Slot 2 (Live Draw)', w: 0, l: 0, pts: 0 },
+        { slot: 'Seed 3', name: 'Randomized Slot 3 (Live Draw)', w: 0, l: 0, pts: 0 }
+      ], matches: [
+        { date: 'Jan 17 (Sun)', matchup: 'Team 1 vs Team 3', time: '8:00–9:30 PM', format: 'BO3' },
+        { date: 'Jan 17 (Sun)', matchup: 'Team 2 vs Team 3', time: '9:30–11:00 PM', format: 'BO3' },
+        { date: 'Jan 24 (Sun)', matchup: 'Team 1 vs Team 2', time: '9:30–11:00 PM', format: 'BO3' }
+      ]}
+    ]);
+
+    function createInitialMatches() {
+      return {
+        M1: { id: 'M1', label: 'UB R1 • 1', format: 'BO1', t1: 'Group A #1', t2: 'Group D #2', s1: '', s2: '', winner: null },
+        M2: { id: 'M2', label: 'UB R1 • 2', format: 'BO1', t1: 'Group B #1', t2: 'Group C #2', s1: '', s2: '', winner: null },
+        M3: { id: 'M3', label: 'UB R1 • 3', format: 'BO1', t1: 'Group C #1', t2: 'Group B #2', s1: '', s2: '', winner: null },
+        M4: { id: 'M4', label: 'UB R1 • 4', format: 'BO1', t1: 'Group D #1', t2: 'Group A #2', s1: '', s2: '', winner: null },
+        M5: { id: 'M5', label: 'UB R2 • 1', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M6: { id: 'M6', label: 'UB R2 • 2', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M7: { id: 'M7', label: 'UB Finals', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M8: { id: 'M8', label: 'LB R1 • 1', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M9: { id: 'M9', label: 'LB R1 • 2', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M10: { id: 'M10', label: 'LB R2 • 1', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M11: { id: 'M11', label: 'LB R2 • 2', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M12: { id: 'M12', label: 'LB R3', format: 'BO3', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M13: { id: 'M13', label: 'LB Finals', format: 'BO5', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null },
+        M14: { id: 'M14', label: 'Grand Finals', format: 'BO7', t1: 'TBD', t2: 'TBD', s1: '', s2: '', winner: null }
+      };
+    }
+
+    let matches = loadJSON(STORAGE_KEYS.MATCHES, createInitialMatches());
+    let activeScoreMatchId = null;
+
+    function requireAdmin(actionLabel = 'perform this action') {
+      if (isAdmin()) return true;
+      showToast(`Admin login required to ${actionLabel}.`);
+      openLoginModal();
+      return false;
+    }
+
+    function applyMediaOverrides() {
+      const zSrc = mediaOverrides.zacredLogo || 'f6cac8b6-2c3b-48a0-9c5d-dd893b0d42b8_2.png';
+      const mSrc = mediaOverrides.mlbbLogo || 'mlbb-logo.png';
+      ['header-zacred-img', 'hero-zacred-img', 'preview-zacred-logo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.style.display = ''; el.src = zSrc; }
+      });
+      ['header-mlbb-img', 'hero-mlbb-img', 'preview-mlbb-logo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.style.display = ''; el.src = mSrc; }
+      });
+    }
+
+    function getTeamMediaHtml(team) {
+      const customSrc = mediaOverrides.teams && mediaOverrides.teams[team.slot];
+      if (customSrc) {
+        return `<img src="${customSrc}" alt="${team.name} logo" />`;
+      }
+      return team.svg;
+    }
+
+    function syncAdminUI() {
+      const badge = document.getElementById('admin-status-badge');
+      const activeUserEl = document.getElementById('admin-active-user');
+      const openBtn = document.getElementById('btn-open-login');
+      const logoutBtn = document.getElementById('btn-logout');
+      const bracketCtrls = document.getElementById('admin-bracket-controls');
+      const resetPrizeBtn = document.getElementById('btn-reset-prize');
+      const adminNavTab = document.getElementById('nav-admin-tab');
+
+      if (isAdmin()) {
+        activeUserEl.textContent = currentSession.username;
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        openBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        adminNavTab.classList.remove('hidden');
+        bracketCtrls.classList.remove('hidden');
+        bracketCtrls.classList.add('flex');
+        resetPrizeBtn.classList.remove('hidden');
+        document.getElementById('groups-permission-note').innerHTML = 'Admin unlocked: edit W, L, and PTS. Changes sync live.';
+        document.getElementById('bracket-permission-note').innerHTML = 'Admin unlocked: click any team to set winner or click <strong>Edit Score</strong>.';
+        document.getElementById('prize-permission-note').innerHTML = 'Admin unlocked: adjust payouts below; Overview &amp; badges update live.';
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        openBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        adminNavTab.classList.add('hidden');
+        const activeTab = document.querySelector('.tab-btn.tab-active')?.dataset.tab;
+        if (activeTab === 'admin') switchToTab('overview');
+        bracketCtrls.classList.add('hidden');
+        bracketCtrls.classList.remove('flex');
+        resetPrizeBtn.classList.add('hidden');
+        document.getElementById('groups-permission-note').innerHTML = 'Standings &amp; points board for Group Stage.';
+        document.getElementById('bracket-permission-note').innerHTML = 'Double-elimination playoffs bracket.';
+        document.getElementById('prize-permission-note').innerHTML = 'Admin login required to edit prize payouts.';
+      }
+      applyMediaOverrides();
+      renderParticipants();
+      renderPrizePool();
+      renderGroups();
+      renderBracket();
+      renderAdminMediaCards();
+      renderAccountsList();
+      renderLogs();
+    }
+
+    // Login modal (always blank on open, password masked with dots/asterisks)
+    const loginModal = document.getElementById('login-modal');
+    function openLoginModal() {
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-username').value = '';
+      const pwInput = document.getElementById('login-password');
+      pwInput.value = '';
+      pwInput.type = 'password';
+      document.getElementById('toggle-password-vis').textContent = 'Show';
+      loginModal.classList.remove('hidden');
+      loginModal.classList.add('flex');
+      setTimeout(() => document.getElementById('login-username').focus(), 40);
+    }
+    function closeLoginModal() {
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+    }
+    document.getElementById('toggle-password-vis').addEventListener('click', () => {
+      const pwInput = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-password-vis');
+      if (pwInput.type === 'password') {
+        pwInput.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        pwInput.type = 'password';
+        btn.textContent = 'Show';
+      }
+    });
+    document.querySelectorAll('.pw-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.toggleTarget);
+        if (!input) return;
+        if (input.type === 'password') { input.type = 'text'; btn.textContent = 'Hide'; }
+        else { input.type = 'password'; btn.textContent = 'Show'; }
+      });
+    });
+
+    document.getElementById('btn-open-login').addEventListener('click', openLoginModal);
+    document.getElementById('login-close').addEventListener('click', closeLoginModal);
+    document.getElementById('login-cancel').addEventListener('click', closeLoginModal);
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('login-username').value.trim();
+      const p = document.getElementById('login-password').value;
+      const found = accounts.find(acc => acc.username === u && acc.passwordHash === btoa(p));
+      if (found) {
+        currentSession = { username: found.username, role: found.role, at: Date.now() };
+        saveJSON(STORAGE_KEYS.SESSION, currentSession);
+        closeLoginModal();
+        addLog('LOGIN', `Admin "${found.username}" logged in.`);
+        syncAdminUI();
+        showToast(`Welcome, ${found.username}`);
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+        addLog('LOGIN_FAILED', `Failed login attempt for "${u}".`);
+      }
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      const prevUser = currentSession?.username || 'Admin';
+      currentSession = null;
+      saveJSON(STORAGE_KEYS.SESSION, null);
+      addLog('LOGOUT', `Admin "${prevUser}" logged out.`);
+      syncAdminUI();
+      showToast('Logged out');
+    });
+
+    // Admin subtabs
+    document.querySelectorAll('.admin-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.adminSubtab;
+        document.querySelectorAll('.admin-subtab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.admin-subtab-panel').forEach(panel => {
+          panel.classList.toggle('hidden', panel.id !== `admin-subtab-${target}`);
+        });
+      });
+    });
+
+    // Media upload/URL handlers
+    function handleFileUpload(inputEl, onDataUrl) {
+      inputEl.addEventListener('change', () => {
+        if (!requireAdmin('replace pictures')) { inputEl.value = ''; return; }
+        const file = inputEl.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => onDataUrl(reader.result, file.name);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    handleFileUpload(document.getElementById('input-zacred-file'), (dataUrl, name) => {
+      mediaOverrides.zacredLogo = dataUrl;
+      saveJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+      addLog('MEDIA_UPDATE', `Replaced Zacred logo with uploaded file "${name}".`);
+      syncAdminUI();
+      showToast('Zacred logo updated');
+    });
+
+    handleFileUpload(document.getElementById('input-mlbb-file'), (dataUrl, name) => {
+      mediaOverrides.mlbbLogo = dataUrl;
+      saveJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+      addLog('MEDIA_UPDATE', `Replaced MLBB logo with uploaded file "${name}".`);
+      syncAdminUI();
+      showToast('MLBB logo updated');
+    });
+
+    document.getElementById('btn-save-zacred-url').addEventListener('click', () => {
+      if (!requireAdmin('update Zacred logo')) return;
+      const val = document.getElementById('input-zacred-url').value.trim();
+      if (!val) return;
+      mediaOverrides.zacredLogo = val;
+      saveJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+      addLog('MEDIA_UPDATE', `Updated Zacred logo URL to "${val}".`);
+      syncAdminUI();
+      showToast('Zacred logo URL applied');
+    });
+
+    document.getElementById('btn-save-mlbb-url').addEventListener('click', () => {
+      if (!requireAdmin('update MLBB logo')) return;
+      const val = document.getElementById('input-mlbb-url').value.trim();
+      if (!val) return;
+      mediaOverrides.mlbbLogo = val;
+      saveJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+      addLog('MEDIA_UPDATE', `Updated MLBB logo URL to "${val}".`);
+      syncAdminUI();
+      showToast('MLBB logo URL applied');
+    });
+
+    function renderAdminMediaCards() {
+      const container = document.getElementById('admin-participants-media-grid');
+      if (!container) return;
+      container.innerHTML = CONFIRMED_TEAMS.map(team => `
+        <div class="admin-media-card space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="admin-preview-frameless">${getTeamMediaHtml(team)}</div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase text-cyan-400">Slot ${team.slot}</div>
+              <div class="font-display text-base font-bold text-white truncate">${team.name}</div>
+            </div>
+          </div>
+          <input type="file" accept="image/*" onchange="replaceParticipantPhoto(${team.slot}, this)" class="block w-full text-xs text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-cyan-500 file:px-2.5 file:py-1 file:font-bold file:text-slate-950" />
+          <button type="button" onclick="resetParticipantPhoto(${team.slot})" class="text-[11px] text-slate-400 hover:text-amber-300">Reset to Default Crest</button>
+        </div>
+      `).join('');
+    }
+
+    function replaceParticipantPhoto(slot, inputEl) {
+      if (!requireAdmin('replace participant picture')) { inputEl.value = ''; return; }
+      const file = inputEl.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        mediaOverrides.teams = mediaOverrides.teams || {};
+        mediaOverrides.teams[slot] = reader.result;
+        saveJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+        addLog('PARTICIPANT_MEDIA', `Replaced picture for Slot ${slot} (${file.name}).`);
+        syncAdminUI();
+        showToast(`Slot ${slot} picture updated`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetParticipantPhoto(slot) {
+      if (!requireAdmin('reset participant picture')) return;
+      if (mediaOverrides.teams) delete mediaOverrides.teams[slot];
+      saveJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+      addLog('PARTICIPANT_MEDIA', `Reset picture for Slot ${slot} to default.`);
+      syncAdminUI();
+      showToast(`Slot ${slot} reset`);
+    }
+
+    // Create Account & Accounts List
+    document.getElementById('create-account-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!requireAdmin('create accounts')) return;
+      const username = document.getElementById('new-acc-username').value.trim();
+      const password = document.getElementById('new-acc-password').value;
+      if (!username || !password) return;
+      if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+        showToast('Username already exists.');
+        return;
+      }
+      accounts.push({ username, passwordHash: btoa(password), role: 'Admin' });
+      saveJSON(STORAGE_KEYS.ACCOUNTS, accounts);
+      addLog('ACCOUNT_CREATED', `Created admin account "${username}".`);
+      document.getElementById('create-account-form').reset();
+      renderAccountsList();
+      showToast(`Account "${username}" created`);
+    });
+
+    function renderAccountsList() {
+      const el = document.getElementById('admin-accounts-list');
+      if (!el) return;
+      el.innerHTML = accounts.map(acc => `
+        <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/80 px-3 py-2">
+          <div>
+            <span class="font-semibold text-white">${acc.username}</span>
+            <span class="ml-2 text-[10px] uppercase text-amber-300">${acc.role}</span>
+          </div>
+          <span class="text-slate-500">••••••••</span>
+        </div>
+      `).join('');
+    }
+
+    // Logs rendering & export/clear
+    function renderLogs() {
+      const tbody = document.getElementById('admin-logs-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = auditLogs.map(log => `
+        <tr>
+          <td class="whitespace-nowrap text-slate-400">${log.time}</td>
+          <td class="whitespace-nowrap font-semibold text-amber-300">${log.actor}</td>
+          <td class="whitespace-nowrap"><span class="admin-log-pill">${log.action}</span></td>
+          <td>${log.details}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('btn-export-logs').addEventListener('click', () => {
+      if (!requireAdmin('export logs')) return;
+      const blob = new Blob([JSON.stringify(auditLogs, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'zacred-admin-logs.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog('LOGS_EXPORTED', 'Exported audit logs JSON.');
+    });
+
+    document.getElementById('btn-clear-logs').addEventListener('click', () => {
+      if (!requireAdmin('clear logs')) return;
+      auditLogs = [{ time: new Date().toLocaleString(), actor: currentSession.username, action: 'LOGS_CLEARED', details: 'Cleared previous audit logs.' }];
+      saveJSON(STORAGE_KEYS.LOGS, auditLogs);
+      renderLogs();
+      showToast('Audit logs cleared');
+    });
+
+    // Participants, Prize, Groups, Bracket
+    function buildConfirmedCard(team) {
+      return `
+        <div class="rounded-2xl border ${team.border} bg-gradient-to-br ${team.bg} p-4 flex items-center gap-4">
+          <div class="team-logo-frameless">${getTeamMediaHtml(team)}</div>
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${team.badge}">Slot ${team.slot}</span>
+            <h4 class="font-display text-lg font-bold text-white tracking-wide mt-1 truncate">${team.name}</h4>
+            <p class="text-[11px] font-semibold tracking-wider text-slate-400 uppercase truncate">${team.subtitle}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildReservedCard(slotNum) {
+      return `
+        <div class="reserved-card rounded-2xl p-4 flex items-center gap-4">
+          <div class="team-logo-frameless text-slate-500 font-display font-bold text-xl">#${slotNum}</div>
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-slate-700 bg-slate-800/70 text-slate-400">Slot ${slotNum}</span>
+            <h4 class="font-display text-lg font-bold text-slate-300 tracking-wide mt-1">RESERVED SLOT</h4>
+            <p class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">Open for Registration</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParticipants() {
+      const grid = document.getElementById('participants-grid');
+      let html = CONFIRMED_TEAMS.map(buildConfirmedCard).join('');
+      for (let i = 7; i <= 12; i++) html += buildReservedCard(i);
+      grid.innerHTML = html;
+
+      const ovGrid = document.getElementById('overview-participants-grid');
+      if (ovGrid) {
+        ovGrid.innerHTML = CONFIRMED_TEAMS.map(buildConfirmedCard).join('') + `
+          <button onclick="switchToTab('participants')" class="reserved-card rounded-2xl p-4 flex items-center justify-center text-center gap-3 hover:border-cyan-400/60 group">
+            <div>
+              <div class="font-display text-2xl font-bold text-cyan-400 group-hover:text-cyan-300">+6 SLOTS</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Reserved Slots 7–12</div>
+            </div>
+          </button>
+        `;
+      }
+    }
+
+    function renderTimeline() {
+      document.getElementById('timeline-container').innerHTML = TIMELINE.map(item => `
+        <div class="relative rounded-xl border border-slate-800 bg-slate-900/75 p-4">
+          <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">${item.date}</div>
+          <div class="font-display text-lg font-bold text-white">${item.title}</div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPrizePool() {
+      const total = prizePool.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+      const badge = document.getElementById('prize-total-badge');
+      if (badge) badge.textContent = `Total: ₱${total.toLocaleString()} PHP`;
+
+      const overviewEl = document.getElementById('prize-breakdown-overview');
+      if (overviewEl) {
+        overviewEl.innerHTML = prizePool.map((p, idx) => `
+          <div class="rounded-xl border ${idx === 0 ? 'border-amber-400/70 bg-amber-950/35 glow-gold' : 'border-slate-700 bg-slate-950/80'} p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">${p.place}</div>
+            <div class="font-display text-3xl font-bold ${idx === 0 ? 'text-amber-300' : 'text-amber-400'} mt-1">₱${(Number(p.amount) || 0).toLocaleString()}</div>
+          </div>
+        `).join('');
+      }
+
+      const editorsEl = document.getElementById('prize-editors');
+      if (editorsEl) {
+        const dis = isAdmin() ? '' : 'disabled';
+        editorsEl.innerHTML = prizePool.map((p, idx) => `
+          <label class="block rounded-xl border ${isAdmin() ? 'border-amber-400/60 bg-amber-950/20' : 'border-slate-800 bg-slate-950/70'} p-3.5 space-y-1.5">
+            <span class="text-xs font-semibold text-slate-300">${p.place}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-amber-400 font-bold">₱</span>
+              <input ${dis} type="number" min="0" step="500" value="${p.amount}" onchange="updatePrize(${idx}, this.value)" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-display text-lg font-bold text-white disabled:opacity-60 focus:border-amber-400 focus:outline-none" />
+            </div>
+          </label>
+        `).join('');
+      }
+    }
+
+    function updatePrize(index, value) {
+      if (!requireAdmin('edit prize pool')) return;
+      prizePool[index].amount = Math.max(0, parseInt(value, 10) || 0);
+      saveJSON(STORAGE_KEYS.PRIZE, prizePool);
+      addLog('PRIZE_UPDATE', `Updated ${prizePool[index].place} to ₱${prizePool[index].amount}.`);
+      renderPrizePool();
+      showToast('Prize pool updated');
+    }
+
+    document.getElementById('btn-reset-prize').addEventListener('click', () => {
+      if (!requireAdmin('reset prize pool')) return;
+      prizePool = [
+        { place: '1st Place (Champion)', amount: 8000 },
+        { place: '2nd Place (Runner-Up)', amount: 4500 },
+        { place: '3rd Place (LB Finalist)', amount: 2500 }
+      ];
+      saveJSON(STORAGE_KEYS.PRIZE, prizePool);
+      addLog('PRIZE_RESET', 'Reset prize pool to ₱15,000 PHP.');
+      renderPrizePool();
+      showToast('Prize pool reset to ₱15,000 PHP');
+    });
+
+    function renderGroups() {
+      const grid = document.getElementById('groups-grid');
+      const dis = isAdmin() ? '' : 'disabled';
+      grid.innerHTML = GROUPS.map((g, gIdx) => {
+        const ranked = g.standings
+          .map((row, rIdx) => ({ ...row, _origIdx: rIdx }))
+          .sort((a, b) => (b.pts - a.pts) || (b.w - a.w) || (a.l - b.l));
+        return `
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-slate-950/70 border-b border-slate-800">
+              <h4 class="font-display text-2xl font-bold text-cyan-400 tracking-wide">${g.name}</h4>
+              <span class="text-[11px] font-semibold text-red-300 bg-red-500/10 border border-red-500/30 rounded-full px-2.5 py-0.5">Resched: ${g.resched}</span>
+            </div>
+            <div class="px-5 pt-4 pb-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-2">Points &amp; Standings (Top 2 Qualify)</div>
+              <div class="overflow-x-auto rounded-xl border border-slate-800">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-950/80 text-[10px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                    <tr><th class="px-3 py-2">#</th><th class="px-3 py-2">Seed</th><th class="px-3 py-2">Team</th><th class="px-2 py-2 text-center">W</th><th class="px-2 py-2 text-center">L</th><th class="px-2 py-2 text-center">PTS</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/70">
+                    ${ranked.map((row, rankIdx) => `
+                      <tr class="${rankIdx < 2 ? 'bg-cyan-500/5' : ''}">
+                        <td class="px-3 py-2 font-bold ${rankIdx < 2 ? 'text-cyan-400' : 'text-slate-500'}">${rankIdx + 1}</td>
+                        <td class="px-3 py-2 text-slate-400 whitespace-nowrap">${row.slot}</td>
+                        <td class="px-3 py-2 text-white font-semibold whitespace-nowrap">${row.name}</td>
+                        <td class="px-2 py-2 text-center"><input ${dis} type="number" min="0" value="${row.w}" onchange="updateStanding(${gIdx}, ${row._origIdx}, 'w', this.value)" class="w-12 rounded border border-slate-700/80 bg-slate-950 px-1 py-1 text-center text-emerald-300 disabled:opacity-75" /></td>
+                        <td class="px-2 py-2 text-center"><input ${dis} type="number" min="0" value="${row.l}" onchange="updateStanding(${gIdx}, ${row._origIdx}, 'l', this.value)" class="w-12 rounded border border-slate-700/80 bg-slate-950 px-1 py-1 text-center text-rose-300 disabled:opacity-75" /></td>
+                        <td class="px-2 py-2 text-center"><input ${dis} type="number" min="0" value="${row.pts}" onchange="updateStanding(${gIdx}, ${row._origIdx}, 'pts', this.value)" class="w-14 rounded border border-slate-700/80 bg-slate-950 px-1 py-1 text-center font-bold text-amber-300 disabled:opacity-75" /></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="overflow-x-auto mt-2">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-950/40 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                  <tr><th class="px-4 py-2.5">Date</th><th class="px-4 py-2.5">Matchup</th><th class="px-4 py-2.5">Time</th><th class="px-4 py-2.5 text-right">Format</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/70">
+                  ${g.matches.map(m => `
+                    <tr>
+                      <td class="px-4 py-3 text-slate-300 whitespace-nowrap">${m.date}</td>
+                      <td class="px-4 py-3 font-semibold text-white whitespace-nowrap">${m.matchup}</td>
+                      <td class="px-4 py-3 text-slate-400 whitespace-nowrap">${m.time}</td>
+                      <td class="px-4 py-3 text-right"><span class="text-[11px] font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 rounded px-2 py-0.5">${m.format}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateStanding(groupIdx, teamIdx, field, value) {
+      if (!requireAdmin('edit group standings')) return;
+      const target = GROUPS[groupIdx].standings[teamIdx];
+      target[field] = Math.max(0, parseInt(value, 10) || 0);
+      saveJSON(STORAGE_KEYS.GROUPS, GROUPS);
+      addLog('STANDINGS_UPDATE', `${GROUPS[groupIdx].name} ${target.slot} ${field}=${target[field]}.`);
+      renderGroups();
+      showToast(`${GROUPS[groupIdx].name} standings updated`);
+    }
+
+    function getWinner(m) { return m.winner === 1 ? m.t1 : m.winner === 2 ? m.t2 : 'TBD'; }
+    function getLoser(m) { return m.winner === 1 ? m.t2 : m.winner === 2 ? m.t1 : 'TBD'; }
+
+    function propagateBracket() {
+      matches.M5.t1 = getWinner(matches.M1); matches.M5.t2 = getWinner(matches.M2);
+      matches.M6.t1 = getWinner(matches.M3); matches.M6.t2 = getWinner(matches.M4);
+      matches.M7.t1 = getWinner(matches.M5); matches.M7.t2 = getWinner(matches.M6);
+      matches.M8.t1 = getLoser(matches.M1); matches.M8.t2 = getLoser(matches.M2);
+      matches.M9.t1 = getLoser(matches.M3); matches.M9.t2 = getLoser(matches.M4);
+      matches.M10.t1 = getLoser(matches.M5); matches.M10.t2 = getWinner(matches.M8);
+      matches.M11.t1 = getLoser(matches.M6); matches.M11.t2 = getWinner(matches.M9);
+      matches.M12.t1 = getWinner(matches.M10); matches.M12.t2 = getWinner(matches.M11);
+      matches.M13.t1 = getLoser(matches.M7); matches.M13.t2 = getWinner(matches.M12);
+      matches.M14.t1 = getWinner(matches.M7); matches.M14.t2 = getWinner(matches.M13);
+    }
+
+    function renderMatchCard(m, isGold = false) {
+      const w1 = m.winner === 1;
+      const w2 = m.winner === 2;
+      const editBtn = isAdmin()
+        ? `<button onclick="openScoreModal('${m.id}')" class="text-slate-300 hover:text-cyan-300">Edit Score</button>`
+        : `<span class="text-slate-500">Locked</span>`;
+      return `
+        <div class="match-card rounded-xl border ${isGold ? 'border-amber-400/60 bg-slate-900/95' : 'border-slate-800 bg-slate-900/90'} overflow-hidden">
+          <div class="flex items-center justify-between px-3 py-1.5 bg-slate-950/80 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider">
+            <span class="${isGold ? 'text-amber-300' : 'text-cyan-400'}">${m.id} • ${m.label} (${m.format})</span>
+            ${editBtn}
+          </div>
+          <button onclick="pickWinner('${m.id}', 1)" class="team-slot w-full flex items-center justify-between px-3 py-2 text-left text-xs ${w1 ? (isGold ? 'winner-gold text-white font-bold' : 'winner text-white font-bold') : (w2 ? 'loser text-slate-400' : 'text-slate-200')}">
+            <span class="truncate">${m.t1}</span>
+            <span class="font-display text-sm font-bold ml-2">${m.s1 !== '' ? m.s1 : '-'}</span>
+          </button>
+          <button onclick="pickWinner('${m.id}', 2)" class="team-slot w-full flex items-center justify-between px-3 py-2 text-left text-xs border-t border-slate-800/80 ${w2 ? (isGold ? 'winner-gold text-white font-bold' : 'winner text-white font-bold') : (w1 ? 'loser text-slate-400' : 'text-slate-200')}">
+            <span class="truncate">${m.t2}</span>
+            <span class="font-display text-sm font-bold ml-2">${m.s2 !== '' ? m.s2 : '-'}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function pickWinner(matchId, side) {
+      if (!requireAdmin('pick bracket winners')) return;
+      const m = matches[matchId];
+      if ((side === 1 && m.t1 === 'TBD') || (side === 2 && m.t2 === 'TBD')) return;
+      m.winner = side;
+      propagateBracket(); propagateBracket();
+      saveJSON(STORAGE_KEYS.MATCHES, matches);
+      addLog('BRACKET_WINNER', `${matchId} winner set to ${side === 1 ? m.t1 : m.t2}.`);
+      renderBracket();
+    }
+
+    function renderBracket() {
+      propagateBracket();
+      document.getElementById('ub-bracket').innerHTML = `
+        <div class="space-y-3">${renderMatchCard(matches.M1)}${renderMatchCard(matches.M2)}${renderMatchCard(matches.M3)}${renderMatchCard(matches.M4)}</div>
+        <div class="space-y-6">${renderMatchCard(matches.M5)}${renderMatchCard(matches.M6)}</div>
+        <div>${renderMatchCard(matches.M7)}</div>
+        <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-4 text-center text-xs text-cyan-200">Advances to Grand Finals</div>
+      `;
+      document.getElementById('lb-bracket').innerHTML = `
+        <div class="space-y-6">${renderMatchCard(matches.M8)}${renderMatchCard(matches.M9)}</div>
+        <div class="space-y-6">${renderMatchCard(matches.M10)}${renderMatchCard(matches.M11)}</div>
+        <div>${renderMatchCard(matches.M12)}</div>
+        <div>${renderMatchCard(matches.M13)}</div>
+      `;
+      document.getElementById('gf-bracket').innerHTML = renderMatchCard(matches.M14, true);
+
+      const champ = getWinner(matches.M14);
+      const banner = document.getElementById('champion-banner');
+      if (champ !== 'TBD') {
+        banner.classList.remove('hidden');
+        document.getElementById('champion-name').textContent = champ;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    const modal = document.getElementById('score-modal');
+    function openScoreModal(matchId) {
+      if (!requireAdmin('edit match scores')) return;
+      activeScoreMatchId = matchId;
+      const m = matches[matchId];
+      document.getElementById('modal-label').textContent = `${m.id} • ${m.label} (${m.format})`;
+      document.getElementById('modal-team1').textContent = m.t1;
+      document.getElementById('modal-team2').textContent = m.t2;
+      document.getElementById('modal-score1').value = m.s1;
+      document.getElementById('modal-score2').value = m.s2;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeScoreModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); activeScoreMatchId = null; }
+    document.getElementById('modal-close').addEventListener('click', closeScoreModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeScoreModal);
+    document.getElementById('modal-save').addEventListener('click', () => {
+      if (!requireAdmin('save match scores') || !activeScoreMatchId) return;
+      const m = matches[activeScoreMatchId];
+      const v1 = document.getElementById('modal-score1').value;
+      const v2 = document.getElementById('modal-score2').value;
+      m.s1 = v1; m.s2 = v2;
+      if (v1 !== '' && v2 !== '') {
+        const n1 = parseInt(v1, 10), n2 = parseInt(v2, 10);
+        if (n1 > n2) m.winner = 1; else if (n2 > n1) m.winner = 2;
+      }
+      propagateBracket(); propagateBracket();
+      saveJSON(STORAGE_KEYS.MATCHES, matches);
+      addLog('SCORE_UPDATE', `${m.id} score updated to ${v1 || 0}-${v2 || 0}.`);
+      renderBracket(); closeScoreModal();
+      showToast(`Scores updated for ${m.id}`);
+    });
+
+    document.getElementById('btn-reset-bracket').addEventListener('click', () => {
+      if (!requireAdmin('reset bracket')) return;
+      matches = createInitialMatches();
+      saveJSON(STORAGE_KEYS.MATCHES, matches);
+      addLog('BRACKET_RESET', 'Reset playoffs bracket.');
+      renderBracket();
+      showToast('Playoffs bracket reset.');
+    });
+
+    document.getElementById('btn-sample-results').addEventListener('click', () => {
+      if (!requireAdmin('simulate bracket results')) return;
+      matches = createInitialMatches();
+      [['M1',1,1,0],['M2',1,1,0],['M3',2,0,1],['M4',1,1,0]].forEach(([id,w,s1,s2]) => { matches[id].winner=w; matches[id].s1=s1; matches[id].s2=s2; });
+      propagateBracket();
+      matches.M5.winner=1; matches.M5.s1=2; matches.M5.s2=1;
+      matches.M6.winner=2; matches.M6.s1=1; matches.M6.s2=2;
+      matches.M7.winner=1; matches.M7.s1=2; matches.M7.s2=0;
+      matches.M8.winner=1; matches.M8.s1=2; matches.M8.s2=1;
+      propagateBracket();
+      matches.M9.winner=2; matches.M9.s1=1; matches.M9.s2=2;
+      matches.M10.winner=1; matches.M10.s1=2; matches.M10.s2=0;
+      matches.M12.winner=1; matches.M12.s1=2; matches.M12.s2=1;
+      propagateBracket();
+      matches.M11.winner=1; matches.M11.s1=2; matches.M11.s2=1;
+      propagateBracket();
+      matches.M13.winner=1; matches.M13.s1=3; matches.M13.s2=2;
+      propagateBracket();
+      matches.M14.winner=1; matches.M14.s1=4; matches.M14.s2=2;
+      saveJSON(STORAGE_KEYS.MATCHES, matches);
+      addLog('BRACKET_SIM', 'Simulated sample results through BO7 Grand Finals.');
+      renderBracket();
+      showToast('Sample results simulated through the BO7 Grand Finals!');
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function switchToTab(target) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        if (b.getAttribute('data-tab') === target) { b.classList.add('tab-active'); b.classList.remove('bg-slate-900/60'); }
+        else { b.classList.remove('tab-active'); b.classList.add('bg-slate-900/60'); }
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tab-${target}`);
+      if (panel) panel.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      if (tab === 'admin' && !requireAdmin('open Admin Module')) return;
+      switchToTab(tab);
+    }));
+
+    // Live cross-tab sync
+    if (liveChannel) {
+      liveChannel.onmessage = () => {
+        accounts = loadJSON(STORAGE_KEYS.ACCOUNTS, accounts);
+        auditLogs = loadJSON(STORAGE_KEYS.LOGS, auditLogs);
+        mediaOverrides = loadJSON(STORAGE_KEYS.MEDIA, mediaOverrides);
+        prizePool = loadJSON(STORAGE_KEYS.PRIZE, prizePool);
+        matches = loadJSON(STORAGE_KEYS.MATCHES, matches);
+        syncAdminUI();
+      };
+    }
+
+    renderTimeline();
+    syncAdminUI();
+  </script>
+</body>
+</html>
